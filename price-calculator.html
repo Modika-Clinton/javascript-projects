@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Price Calculator</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        let price = +prompt("Enter the price of the item:", ''); 
+        //Prompt user for the price of the item.
+
+        let discountPercent = +prompt("Enter the discount rate:", ''); 
+        //Prompt user for the discount rate.
+
+        let taxPercent = +prompt("Enter the tax rate ", ''); 
+        //Prompt user for the tax rate.
+
+        let calculateDiscount = (price * discountPercent) / 100; 
+        //Calculate the discount amount.
+
+        let priceAfterDiscount = price - calculateDiscount; 
+        //Calculate the price after discount.
+
+        let calculateTax = (priceAfterDiscount * taxPercent) / 100; //Calculate the tax amount.
+
+        let calculateFinalPrice = priceAfterDiscount + calculateTax; 
+        //Calculate the final price after tax and discount.
+
+        let createPriceSummary = `Price: ${price}, discount: ${calculateDiscount}, Tax: ${calculateTax}, fianalPrice: ${calculateFinalPrice}`;
+        //Create a summary of the price, discount, tax, and final price.
+        
+        alert(createPriceSummary); 
+        //Display the final price to the user.
+    </script>
+</body>
+</html>

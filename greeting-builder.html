@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Greeting Builder</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        let firstName = prompt("Enter your first name?", '');
+        let lastName = prompt("Enter your last name?", '');
+        let formatName;
+        formatName = `${firstName} ${lastName}`;
+        let greetings;
+        let timeOfDay = prompt("Please enter time of the day?", '');
+            if (timeOfDay.toLowerCase() === 'morning'){
+                greetings = "Good morning,"
+            }else if (timeOfDay.toLowerCase() === 'afternoon'){
+                greetings = "Good afternoon,"
+            }else if (timeOfDay.toLowerCase() === 'evening'){
+                greetings = "Good evening,"
+            } else {
+                greetings = 'Good night,'
+            }
+            let createGreeting;
+        createGreeting = (`${greetings} ${formatName}`);
+        alert(createGreeting);
+    </script>
+</body>
+</html>

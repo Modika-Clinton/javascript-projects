@@ -8,24 +8,24 @@
 <body>
     <script>
         "use strict";
-        let firstName = prompt("Enter your first name?", '');
-        let lastName = prompt("Enter your last name?", '');
+        let firstName = prompt("Enter your first name?", ''); //Prompt user for first name.
+        let lastName = prompt("Enter your last name?", ''); //Prompt user for last name.
         let formatName;
-        formatName = `${firstName} ${lastName}`;
+        formatName = `${firstName} ${lastName}`; //Format the first and last name into a single string.
         let greetings;
-        let timeOfDay = prompt("Please enter time of the day?", '');
-            if (timeOfDay.toLowerCase() === 'morning'){
-                greetings = "Good morning,"
-            }else if (timeOfDay.toLowerCase() === 'afternoon'){
-                greetings = "Good afternoon,"
-            }else if (timeOfDay.toLowerCase() === 'evening'){
-                greetings = "Good evening,"
+        let timeOfDay = prompt("Please enter time of the day?", ''); //Prompt user for time of day.
+            if (timeOfDay.toLowerCase() === 'morning'){ //Check if user entered 'morning'.
+                greetings = "Good morning," //Set greetings to "Good morning,".
+            }else if (timeOfDay.toLowerCase() === 'afternoon'){ //Check if user entered 'afternoon'.
+                greetings = "Good afternoon," //Set greetings to "Good afternoon,".
+            }else if (timeOfDay.toLowerCase() === 'evening'){ //Check if user entered 'evening'.
+                greetings = "Good evening," 
             } else {
-                greetings = 'Good night,'
+                greetings = 'Good night,' //Set greetings to "Good night," if user entered anything else.
             }
             let createGreeting;
-        createGreeting = (`${greetings} ${formatName}`);
-        alert(createGreeting);
+        createGreeting = (`${greetings} ${formatName}`); //Combine greetings and formatted name into a single string.
+        alert(createGreeting); //Display the final greeting message to the user.
     </script>
 </body>
 </html>

@@ -8,34 +8,34 @@
 <body>
     <script>
         "use strict";
-        let number = prompt("Enter a number:", '');
-        let describeNumber;
-        let isPositive;
-        let isNegative;
-        let isZero;
-        let isEven;
-        let isOdd;
+        let number = prompt("Enter a number:", ''); //Prompt user for a number.
+        let describeNumber; //Variable to hold the description of the number.
+        let isPositive; //Variable to hold whether the number is positive or not.
+        let isNegative; //Variable to hold whether the number is negative or not.
+        let isZero; //Variable to hold whether the number is zero or not.
+        let isEven; //Variable to hold whether the number is even or not.
+        let isOdd; //Variable to hold whether the number is odd or not.
 
-        if (isNaN(number)) {
+        if (isNaN(number)) { //Check if the input is not a number.
             describeNumber = "Invalid input. Please enter a valid number.";
-        } else if (number > 0) {
-            isPositive = `positive: true`;
-            isNegative = `negative: false`;
-            isZero = `zero: false`;
-            isEven = `even: ${number % 2 === 0}`;
-            isOdd = `odd: ${!(number % 2 === 0)}`;
+        } else if (number > 0) { //Check if the number is positive.
+            isPositive = `positive: true`; //Set isPositive to true.
+            isNegative = `negative: false`; //Set isNegative to false.
+            isZero = `zero: false`; //Set isZero to false.
+            isEven = `even: ${number % 2 === 0}`; //Set isEven based on whether the number is even.
+            isOdd = `odd: ${!(number % 2 === 0)}`; //Set isOdd based on whether the number is odd.
         } else if (number < 0) {
-            isPositive = `positive: false`;
-            isNegative = `negative: true`;
-            isZero = `zero: false`;
-            isEven = `even: ${number % 2 === 0}`;
-            isOdd = `odd: ${!(number % 2 === 0)}`;
+            isPositive = `positive: false`; //Set isPositive to false.
+            isNegative = `negative: true`; //Set isNegative to true.
+            isZero = `zero: false`; //Set isZero to false.
+            isEven = `even: ${number % 2 === 0}`; //Set isEven based on whether the number is even.
+            isOdd = `odd: ${!(number % 2 === 0)}`; //Set isOdd based on whether the number is odd.
         } else {
-            isPositive = `positive: false`;
-            isNegative = `negative: false`;
-            isZero = `zero: true`;
-            isEven = `even: ${number % 2 === 0}`;
-            isOdd = `odd: ${!(number % 2 === 0)}`;
+            isPositive = `positive: false`; //Set isPositive to false.
+            isNegative = `negative: false`; //Set isNegative to false.
+            isZero = `zero: true`; //Set isZero to true.
+            isEven = `even: ${number % 2 === 0}`; //Set isEven based on whether the number is even.
+            isOdd = `odd: ${!(number % 2 === 0)}`; //Set isOdd based on whether the number is odd.
         }
         describeNumber = `${isPositive}, ${isNegative}, ${isZero}, ${isEven}, ${isOdd}`;
         alert(describeNumber);

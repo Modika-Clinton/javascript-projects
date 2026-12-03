@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Number Checker</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        let number = prompt("Enter a number:", '');
+        let describeNumber;
+        let isPositive;
+        let isNegative;
+        let isZero;
+        let isEven;
+        let isOdd;
+
+        if (isNaN(number)) {
+            describeNumber = "Invalid input. Please enter a valid number.";
+        } else if (number > 0) {
+            isPositive = `positive: true`;
+            isNegative = `negative: false`;
+            isZero = `zero: false`;
+            isEven = `even: ${number % 2 === 0}`;
+            isOdd = `odd: ${!(number % 2 === 0)}`;
+        } else if (number < 0) {
+            isPositive = `positive: false`;
+            isNegative = `negative: true`;
+            isZero = `zero: false`;
+            isEven = `even: ${number % 2 === 0}`;
+            isOdd = `odd: ${!(number % 2 === 0)}`;
+        } else {
+            isPositive = `positive: false`;
+            isNegative = `negative: false`;
+            isZero = `zero: true`;
+            isEven = `even: ${number % 2 === 0}`;
+            isOdd = `odd: ${!(number % 2 === 0)}`;
+        }
+        describeNumber = `${isPositive}, ${isNegative}, ${isZero}, ${isEven}, ${isOdd}`;
+        alert(describeNumber);
+    </script>
+</body>
+</html>

@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade Report Generator</title>
+</head>
+<body>
+    <script>
+        // Grade Report Generator
+        "use strict";
+
+        let studentName = prompt("Enter the student's name:", '');
+        // Prompt user for the student's name.
+
+        let score = +prompt("Enter the student's score on 100:", '');
+        // Prompt user for the student's score.
+
+        let passed = hasPassed(score);
+        let grade = getLetterGrade(score);
+        let feedback = getFeedback(grade);
+
+        function hasPassed(score) {
+            // Function to determine if the student has passed or failed.
+            return score >= 60 ?   `"true"` : `"false"`;
+        }
+
+        function getLetterGrade(score) {
+            // Function to determine the letter grade based on the student's score.
+            if (score >= 90) {
+                return `"A"`;
+            } else if (score >= 80) {
+                return `"B"`;
+            } else if (score >= 70) {
+                return `"C"`;
+            } else if (score >= 60) {
+                return `"D"`;
+            } else {
+                return `"F"`;
+            }
+        }
+        
+        function getFeedback(grade) {
+            // Function to provide feedback based on the student's grade.
+            if (grade === `"A"`) {
+                return `"Excellent work!"`;
+            } else if (grade === `"B"`) {
+                return `"Good job!"`;
+            } else if (grade === `"C"`) {
+                return `"You passed!"`;
+            } else if (grade === `"D"`) {
+                return `"You passed, but improvement is needed."`;
+            } else {
+                return `"Keep practicing"`;
+            }
+        }
+        
+        let createGradeReport = `{ name: ${studentName}, score: ${score}, grade: ${grade}, passed: ${passed}, feedback: ${feedback} }`;
+        // Create a grade report string.
+
+        alert(createGradeReport);
+        // Display the grade report to the user.
+    </script>
+</body>
+</html>

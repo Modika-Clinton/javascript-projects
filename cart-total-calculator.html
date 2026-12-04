@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart Total Calculator</title>
+</head>
+<body>
+    <script>
+        "use strict";
+        const cartItems = [ {name: "Item 1", price: '', quantity: ''}, 
+        {name: "Item 2", price: '', quantity: ''}, 
+        {name: "Item 3", price: '', quantity: ''},]; 
+        //Create an array of objects to store the name, price, and quantity of each item in the cart.
+        
+        let item1Name = prompt("Enter the name of item 1:", ''); 
+        //Prompt user for the name of item 1.
+        
+        let item1Price = +prompt("Enter the price of item 1:", '');
+        //Prompt user for the price of item 1.
+
+        let item1Quantity = +prompt("Enter the quantity of item 1:", '');
+        //Prompt user for the quantity of item 1.
+
+        let calculateSubtotal1 = item1Price * item1Quantity;
+        //Calculate the subtotal for item 1.
+
+        cartItems[0] = {name: item1Name, price: item1Price, quantity: item1Quantity};
+        //Store the name, price, and quantity of item 1 in the cartItems array.
+
+        let item2Name = prompt("Enter the name of item 2:", '');
+        //Prompt user for the name of item 2.
+
+        let item2Price = +prompt("Enter the price of item 2:", '');
+        //Prompt user for the price of item 2.
+
+        let item2Quantity = +prompt("Enter the quantity of item 2:", '');
+        //Prompt user for the quantity of item 2.
+
+        let calculateSubtotal2 = item2Price * item2Quantity;
+        //Calculate the subtotal for item 2.
+
+        cartItems[1] = {name: item2Name, price: item2Price, quantity: item2Quantity};
+        //Store the name, price, and quantity of item 2 in the cartItems array.
+
+        let item3Name = prompt("Enter the name of item 3:", '');
+        //Prompt user for the name of item 3.
+
+        let item3Price = +prompt("Enter the price of item 3:", '');
+        //Prompt user for the price of item 3.
+
+        let item3Quantity = +prompt("Enter the quantity of item 3:", '');
+        //Prompt user for the quantity of item 3.
+
+        let calculateSubtotal3 = item3Price * item3Quantity;
+        //Calculate the subtotal for item 3.
+
+        cartItems[2] = {name: item3Name, price: item3Price, quantity: item3Quantity};
+        //Store the name, price, and quantity of item 3 in the cartItems array.
+
+        let calculateSubtotal = calculateSubtotal1 + calculateSubtotal2 + calculateSubtotal3;
+        //Calculate the subtotal for all items in the cart.
+
+        let discountPercent = +prompt("Enter the discount rate:", '');
+        //Prompt user for the discount rate.
+
+        let calculateDiscount = calculateSubtotal * (discountPercent / 100);
+        //Calculate the discount amount.
+
+         let amountAfterDiscount = calculateSubtotal - calculateDiscount;
+        //Calculate the amount after discount.
+
+        let taxPercent = +prompt("Enter the tax rate:", '');
+        //Prompt user for the tax rate.
+
+        let calculateTax = amountAfterDiscount * (taxPercent / 100);
+        //Calculate the tax amount.
+
+        let calculateTotal = amountAfterDiscount + calculateTax;
+        //Calculate the total amount after tax and discount.
+
+        let createCartSummary = `subtotal: ${calculateSubtotal}, discount: ${calculateDiscount}, tax: ${calculateTax}, total: ${calculateTotal}`;
+        //Create a summary of the subtotal, discount, tax, and total amount.
+
+        alert(createCartSummary);
+        //Display the final total to the user.
+
+    </script>
+</body>
+</html>

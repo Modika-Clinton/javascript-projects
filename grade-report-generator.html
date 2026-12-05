@@ -10,23 +10,19 @@
         // Grade Report Generator
         "use strict";
 
+         // Prompt user for the student's name.
         let studentName = prompt("Enter the student's name:", '');
-        // Prompt user for the student's name.
 
-        let score = +prompt("Enter the student's score on 100:", '');
         // Prompt user for the student's score.
-
-        let passed = hasPassed(score);
-        let grade = getLetterGrade(score);
-        let feedback = getFeedback(grade);
-
+        let score = +prompt("Enter the student's score on 100:", '');
+       
+        // Function to determine if the student has passed or failed.
         function hasPassed(score) {
-            // Function to determine if the student has passed or failed.
-            return score >= 60 ?   `"true"` : `"false"`;
+            return score >= 60;
         }
 
+        // Function to determine the letter grade based on the student's score.
         function getLetterGrade(score) {
-            // Function to determine the letter grade based on the student's score.
             if (score >= 90) {
                 return `"A"`;
             } else if (score >= 80) {
@@ -39,9 +35,9 @@
                 return `"F"`;
             }
         }
-        
+
+         // Function to provide feedback based on the student's grade.
         function getFeedback(grade) {
-            // Function to provide feedback based on the student's grade.
             if (grade === `"A"`) {
                 return `"Excellent work!"`;
             } else if (grade === `"B"`) {
@@ -54,12 +50,18 @@
                 return `"Keep practicing"`;
             }
         }
-        
-        let createGradeReport = `{ name: ${studentName}, score: ${score}, grade: ${grade}, passed: ${passed}, feedback: ${feedback} }`;
-        // Create a grade report string.
+        let passed = hasPassed(score); // Determine if the student has passed or failed.
+        let grade = getLetterGrade(score); // Determine the letter grade based on the student's score.
+        let feedback = getFeedback(grade); // Provide feedback based on the student's grade.
 
-        alert(createGradeReport);
+        // Create a grade report string.
+        let createGradeReport = `{ name: ${studentName}, score: ${score}, grade: ${grade}, passed: ${passed}, feedback: ${feedback} }`;
+       
+        console.log(createGradeReport); // Log the grade report to the console.
+        
         // Display the grade report to the user.
+        alert(createGradeReport);
+        
     </script>
 </body>
 </html>

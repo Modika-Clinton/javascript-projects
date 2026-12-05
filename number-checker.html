@@ -37,8 +37,14 @@
             isEven = `even: ${number % 2 === 0}`; //Set isEven based on whether the number is even.
             isOdd = `odd: ${!(number % 2 === 0)}`; //Set isOdd based on whether the number is odd.
         }
+
+        //Combine the descriptions into a single string.
         describeNumber = `${isPositive}, ${isNegative}, ${isZero}, ${isEven}, ${isOdd}`;
-        alert(describeNumber);
+
+       console.log(describeNumber); //Log the description of the number to the console. 
+       
+       //Display the description of the number to the user.
+       alert(describeNumber);
     </script>
 </body>
 </html>

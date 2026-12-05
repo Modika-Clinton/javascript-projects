@@ -8,9 +8,13 @@
 <body>
     <script>
         "use strict";
-        let firstName = prompt("Enter your first name:", '') //Prompt user for first name.
-        let lastName = prompt("Enter your last name:", '') //Prompt user for last name.
-        let formatDisplayName = cleanText(firstName, lastName); //Call the cleanText function to format the first and last name.
+
+        //Prompt user for first name.
+        let firstName = prompt("Enter your first name:", '');
+        
+        //Prompt user for last name.
+        let lastName = prompt("Enter your last name:", '');
+ 
         function cleanText(firstName, lastName) { //Function to format the first and last name.
             let formattedFirstName = firstName.trim().toLowerCase(); //Trim whitespace and convert to lowercase.
             let formattedLastName = lastName.trim().toLowerCase(); //Trim whitespace and convert to lowercase.
@@ -20,6 +24,11 @@
              formattedLastName.slice(1); //Capitalize the first letter of the first and last name.
             return `${capitalizeFirstName} ${capitalizeLastName}`; //Return the formatted first and last name.
         }
+        //Call the cleanText function to format the first and last name.
+        let formatDisplayName = cleanText(firstName, lastName);
+
+        console.log(formatDisplayName); //Log the formatted first and last name to the console.
+        
         alert(formatDisplayName); //Display the formatted first and last name.
     </script>
 </body>

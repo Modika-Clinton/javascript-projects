@@ -1,29 +1,46 @@
 <!DOCTYPE html>
 <html lang="en">
-<head>
+    <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport"  content="width=device-width, initial-scale=1.0">
     <title>Temperature Converter</title>
-</head>
-<body>
-    <script>
-        "use strict";
-        let user = prompt("Choose type ('celsiusToFahrenheit', 'fahrenheitToCelsius'):", ''); //Prompt 
-        //user to choose conversion type.
+    </head>
+    <body>
+        <script>
+            "use strict";
 
-        let formatTemperature; //Variable to hold the formatted temperature result.
-            if (user === 'celsiusToFahrenheit'){ //Check if user chose 'celsiusToFahrenheit'.
-                let celsius = +prompt("Enter temperature in Celsius:", '');
-                let fahrenheit = (celsius * 9/5) + 32; //Convert Celsius to Fahrenheit.
-                formatTemperature = `${fahrenheit} F`;
+            //Prompt user to choose the type of temperature conversion.
+            let user = prompt("Choose type ('celsiusToFahrenheit', 'fahrenheitToCelsius'):", '');
+           
+            //Variable to hold the temperature in Fahrenheit.
+            let fahrenheit;
+
+            //Variable to hold the temperature in Celsius.
+            let celsius;
+            
+            //Variable to hold the formatted temperature result.
+             let formatTemperature; 
+        
+            //Check if user input is valid.
+            if (user !== 'celsiusToFahrenheit' && user !== 'fahrenheitToCelsius'){ 
+
+            //Set formatTemperature to an error message if user input is invalid.
+            formatTemperature = "Invalid input. Please choose either 'celsiusToFahrenheit' or 'fahrenheitToCelsius'.";
             } else if (user === 'fahrenheitToCelsius'){ //Check if user chose 'fahrenheitToCelsius'.
-                let fahrenheit = +prompt("Enter temperature in Fahrenheit:", '');
-                let celsius = (fahrenheit - 32) * 5/9; //Convert Fahrenheit to Celsius.
+                fahrenheit = +prompt("Enter temperature in Fahrenheit:", '');
+                celsius = (fahrenheit - 32) * 5/9; //Convert Fahrenheit to Celsius.
                 formatTemperature = `${celsius} C`;
             } else {
-                formatTemperature = "Invalid input. Please choose either 'celsiusToFahrenheit' or 'fahrenheitToCelsius'.";
+                celsius = +prompt("Enter temperature in Celsius:", '');
+                fahrenheit = (celsius * 9/5) + 32; //Convert Celsius to Fahrenheit.
+                formatTemperature = `${fahrenheit} F`;
             }
-        alert(formatTemperature); //Display the formatted temperature result or error message.
-    </script>
-</body>
+
+            //Log the formatted temperature result or error message to the console.
+            console.log(formatTemperature); 
+
+            //Display the formatted temperature result or error message to the user.
+            alert(formatTemperature);
+        </script>
+    </body>
 </html>

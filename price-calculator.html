@@ -8,31 +8,34 @@
 <body>
     <script>
         "use strict";
-        let price = +prompt("Enter the price of the item:", ''); 
+
         //Prompt user for the price of the item.
-
-        let discountPercent = +prompt("Enter the discount rate:", ''); 
+        let price = +prompt("Enter the price of the item:", ''); 
+        
         //Prompt user for the discount rate.
+        let discountPercent = +prompt("Enter the discount rate:", '');
 
-        let taxPercent = +prompt("Enter the tax rate ", ''); 
         //Prompt user for the tax rate.
+        let taxPercent = +prompt("Enter the tax rate ", ''); 
 
-        let calculateDiscount = (price * discountPercent) / 100; 
         //Calculate the discount amount.
-
-        let priceAfterDiscount = price - calculateDiscount; 
+        let calculateDiscount = (price * discountPercent) / 100; 
+        
         //Calculate the price after discount.
+        let priceAfterDiscount = price - calculateDiscount; 
 
         let calculateTax = (priceAfterDiscount * taxPercent) / 100; //Calculate the tax amount.
 
-        let calculateFinalPrice = priceAfterDiscount + calculateTax; 
         //Calculate the final price after tax and discount.
-
-        let createPriceSummary = `Price: ${price}, discount: ${calculateDiscount}, Tax: ${calculateTax}, fianalPrice: ${calculateFinalPrice}`;
+        let calculateFinalPrice = priceAfterDiscount + calculateTax; 
+    
         //Create a summary of the price, discount, tax, and final price.
-        
-        alert(createPriceSummary); 
+        let createPriceSummary = `Price: ${price}, discount: ${calculateDiscount}, Tax: ${calculateTax}, finalPrice: ${calculateFinalPrice}`;
+    
+        console.log(createPriceSummary); //Log the final price to the console.
+
         //Display the final price to the user.
+        alert(createPriceSummary); 
     </script>
 </body>
 </html>

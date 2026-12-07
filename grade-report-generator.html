@@ -52,10 +52,10 @@
         }
         let passed = hasPassed(score); // Determine if the student has passed or failed.
         let grade = getLetterGrade(score); // Determine the letter grade based on the student's score.
-        let feedback = getFeedback(grade); // Provide feedback based on the student's grade.
+        let remark = getFeedback(grade); // Provide feedback based on the student's grade.
 
         // Create a grade report string.
-        let createGradeReport = `{ name: ${studentName}, score: ${score}, grade: ${grade}, passed: ${passed}, feedback: ${feedback} }`;
+        let createGradeReport = `{ name: "${studentName}",  score: ${score},  grade: ${grade},  passed: ${passed},  remarks: ${remark} }`;
        
         console.log(createGradeReport); // Log the grade report to the console.
         

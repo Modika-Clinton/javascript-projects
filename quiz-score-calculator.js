@@ -2,20 +2,21 @@
 
 //Function to check if user answers are correct
 function isAnswerCorrect(question, userAnswer) {
-    return  question.correctAnswer === userAnswer.answer;
+    return question.correctAnswer === userAnswer.answer;  
 }
  
 //Function to count correct userAnswers and return the number
 function countCorrectAnswers(questions, userAnswers) {
-    return questions.reduce((count, question) => {
-        const userAnswer = userAnswers.find(answer =>
-            answer.questionId === question.id
-        );
-        if (userAnswer && isAnswerCorrect(questions, userAnswers)) {
-            return count + 1;
-        }
-            return count;
-    }, 0);
+    let totalCorrectAnswer = 0;
+   for (let i = 0; i < questions.length; i++) {
+    for (let j = 0; j < userAnswers.length; j++) {
+        if (questions[i].id === userAnswers[j].questionId
+             && isAnswerCorrect(questions[i], userAnswers[j])) {
+                totalCorrectAnswer++;
+            }
+    }
+   }
+    return totalCorrectAnswer;
 }
 
 //Function to calculate the percentage score

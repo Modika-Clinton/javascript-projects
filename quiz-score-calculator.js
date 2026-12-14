@@ -7,16 +7,38 @@ function isAnswerCorrect(question, userAnswer) {
  
 //Function to count correct userAnswers and return the number
 function countCorrectAnswers(questions, userAnswers) {
-    let totalCorrectAnswer = 0;
-   for (let i = 0; i < questions.length; i++) {
-    for (let j = 0; j < userAnswers.length; j++) {
-        if (questions[i].id === userAnswers[j].questionId
-             && isAnswerCorrect(questions[i], userAnswers[j])) {
-                totalCorrectAnswer++;
-            }
-    }
-   }
-    return totalCorrectAnswer;
+//     let totalCorrectAnswer = 0;
+//    for (let i = 0; i < questions.length; i++) {
+//     for (let j = 0; j < userAnswers.length; j++) {
+//         if (questions[i].id === userAnswers[j].questionId
+//              && isAnswerCorrect(questions[i], userAnswers[j])) {
+//                 totalCorrectAnswer++;
+//             }
+//     }
+//    }
+//     return totalCorrectAnswer;
+
+    //giving an initial value
+    const initialValue = 0;
+
+    //Run a reducer callback function on questions and return a single value.
+    return questions.reduce((count, question) => {
+        
+        //Match user question id to original question id.
+        const userAnswer = userAnswers.find(answer =>
+            answer.questionId === question.id
+        );
+
+        //increment the count if user question id == original question id
+        // and isCorrectAnswer == true.
+        if (userAnswer && isAnswerCorrect(question, userAnswer)) {
+            return count + 1;
+        }
+
+        return count;
+
+    }, initialValue);
+    
 }
 
 //Function to calculate the percentage score

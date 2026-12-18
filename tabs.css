@@ -1,0 +1,111 @@
+ /* Root Color declaration */
+            :root {
+                --color-bg: #ffffff;
+                --color-offset: #bbbbb2;
+                --color-surface: tomato;
+                --color-text: #171c24;
+                --color-new: #171c24;
+                --color-muted: darkgreen;
+                --color-accent: #2864e8;
+                --radius-md: 12px;
+            }
+            /* General declaration */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            body {
+                font-family: arial, sans-serif;
+                background: var(--color-bg);
+                padding: 50px;
+            }
+            /* Theme container for all items */
+            .container {
+                width: auto;
+                height: 20rem;
+                margin: auto;
+                padding: 15px;
+                background: var(--color-bg);
+                border: 2px solid var(--color-text);
+                border-radius: var(--radius-md);
+            }
+            /* Theme options for input variables */
+            .options input {
+                display: none;
+            }
+            .label-button {
+                display: flex;
+                overflow: hidden;
+            }
+            .label-button label {
+                flex: 0.15;
+                padding: 10px;
+                text-align: center;
+                cursor: pointer;
+                color: var(--color-offset);
+            }
+            /* Background and color for checked state  of labels */
+            #first:checked ~ .label-button label[for="first"], 
+            #second:checked ~ .label-button label[for="second"], 
+            #third:checked ~ .label-button label[for="third"],
+            #fourth:checked ~ .label-button label[for="fourth"] {
+                border-bottom: 2px solid var(--color-text);
+                color: var(--color-new);
+            }
+            /* Preveiw card for heading, paragraph and button */
+            .box {
+                border: 1px solid var(--color-text);
+                background-color: var(--color-text);
+                border-radius: var(--radius-md);
+                margin-top: 40px;
+                padding: 10px;
+                transition: 0.5s;
+            }
+            .tab-content {
+                display: none;
+            }
+            .box .tab-content.active {
+                display: block;
+                color: var(--color-bg);
+                text-align: center;
+                margin-top: 30px;
+                height: 4rem;
+            }
+            
+            .container:has(#first:checked) {
+                --color-bg: #ffffff;
+                --color-offset: #bbbbb2;
+                --color-surface: tomato;
+                --color-text: #171c24;
+                --color-new: #171c24;
+                --color-muted: darkgreen;
+                --color-accent: #2864e8;
+            }
+            .container:has(#second:checked) {
+                --color-bg: #ffffff;
+                --color-offset: #bbbbb2;
+                --color-surface: tomato;
+                --color-text: tomato;
+                --color-new: #171c24;
+                --color-muted: darkgreen;
+                --color-accent: #2864e8;
+            }
+            .container:has(#third:checked) {
+                --color-bg: #ffffff;
+                --color-offset: #bbbbb2;
+                --color-surface: tomato;
+                --color-text: darkgreen;
+                --color-new: #171c24;
+                --color-muted: darkgreen;
+                --color-accent: #2864e8;
+            }
+            .container:has(#fourth:checked) {
+                --color-bg: #ffffff;
+                --color-offset: #bbbbb2;
+                --color-surface: tomato;
+                --color-text: #2864e8;
+                --color-new: #171c24;
+                --color-muted: darkgreen;
+                --color-accent: #2864e8;
+            }

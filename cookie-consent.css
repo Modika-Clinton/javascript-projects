@@ -173,11 +173,3 @@ dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.6);
   backdrop-filter: blur(7px);
 }
-
-/* small screen view */
-@media only screen and (width <= 600px) {
-    .header {
-        display: flex;
-        gap: 10px;
-    }
-}

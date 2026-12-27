@@ -2,36 +2,76 @@
 
 //Function to filter by category
 function filterByCategory(products, category) {
-    return products.filter(product => 
-        product.category === category);
+    // return products.filter(product => 
+    //     product.category === category);
+
+    const newProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].category === category) {
+            newProducts.push(products[i]);
+        }
+    }
+    return newProducts;
 }
 
 //Function to filter by max price
 function filterByMaxPrice(products, maxPrice) {
-    return products.filter(product => 
-        product.price <= maxPrice
-    );
+    // return products.filter(product => 
+    //     product.price <= maxPrice
+    // );
+
+    const newProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].price <= maxPrice) {
+            newProducts.push(products[i]);
+        }
+    }
+    return newProducts;
 }
 
 //Function to get in stock products
 function getInStockProducts(products) {
-    return products.filter(product =>
-        product.inStock === true
-    );
+    // return products.filter(product =>
+    //     product.inStock
+    // );
+
+    const newProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].inStock) {
+            newProducts.push(products[i]);
+        }
+    }
+    return newProducts;
 }
 
 //Function to find one product by id
 function findProductById(products, productId) {
-    return products.find(product => 
-        product.id === productId
-    );
+    // return products.find(product => 
+    //     product.id === productId
+    // );
+
+    const newProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].id === productId) {
+            newProducts.push(products[i]);
+        }
+    }
+    return newProducts;
 }
 
 //Function to search products by text
 function searchProducts(products, searchText) {
-    return products.filter(product =>
-        product.name.toLowerCase().includes(searchText.toLowerCase())
-    );
+    // return products.filter(product =>
+    //     product.name.toLowerCase().includes(searchText.toLowerCase())
+    // );
+
+    const newProducts = [];
+    for (let i = 0; i < products.length; i++) {
+        if (products[i].name.toLowerCase().includes(searchText.toLowerCase())) {
+            newProducts.push(products[i]);
+        }
+    }
+    return newProducts;
 }
 
 // Sample checks

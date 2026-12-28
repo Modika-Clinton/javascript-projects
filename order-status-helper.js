@@ -13,8 +13,8 @@ function hasShipped(order) {
 //function to get delivery message when order has been shipped
 function getDeliveryMessage(order) {
     let message;
-    if (hasShipped(order) === true) {
-        message = "Order shipped. Estimated delivery: 2026-06-18.";
+    if (hasShipped(order)) {
+        message = "Order shipped. Estimated delivery:" + " " + order.shipping.estimatedDelivery + ".";
     } else {
         message = 'Order has not been shipped yet.';
     }

@@ -1,0 +1,25 @@
+
+.container {
+    width: 350px;
+    margin: 50px auto;
+    font-family: Arial, sans-serif;
+}
+
+textarea {
+    width: 100%;
+    height: 120px;
+    padding: 10px;
+    border: 2px solid #000000;
+    border-radius: 15px;
+    outline: none;
+    resize: none;
+    box-sizing: border-box;
+}
+
+textarea.limit-reached {
+    border-color: #ff0000;
+}
+
+#counter {
+    text-align: right;
+}

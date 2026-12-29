@@ -1,7 +1,17 @@
 "use strict";
-// const input = document.getElementById("pwd")
 
-// function to check the length of the password.
+// password.addEventListener("input", function () {
+
+//     const passwordCount = password.value.length;
+
+    // function to check the length of the password.
+    // const loginMessage = document.getElementById("message");
+    // const errorMessage = document.getElementById("error");
+    // const submitBtn = document.getElementById("submit");
+    // const password = document.getElementById("pwd")
+
+// password.addEventListener(Input, function() {
+
 function hasMinimumLength(password) {
     return password.length >= 8;
 }
@@ -65,6 +75,18 @@ function getFailedRules(password) {
 //     return failedRules;
 // }
 
+//Function to get display message of successful login
+// function getMessage(password) {
+//     if(hasMinimumLength(password) && hasNumber(password)
+//          && hasUpperCaseLetter(password)) {
+//         loginMessage.classList.add("login-successful");
+//         errorMessage.classList.remove("login-successful");
+//     } else {
+//         loginMessage.classList.remove("login-successful");
+//         errorMessage.classList.add("login-successful");
+//     }
+// }
+
 // function to return valid password and failed rules.
 function validatePassword(password) {
     const failedRules = getFailedRules(password);
@@ -74,6 +96,7 @@ function validatePassword(password) {
         failedRules: failedRules
     };
 }
+// });
 
 // function validatePassword(input) {
 //     const failedRules = getFailedRules(input);
@@ -83,6 +106,8 @@ function validatePassword(password) {
 //         failedRules: failedRules
 //     }
 // }
+
+// });
 
 //Sample checks
 console.log(validatePassword('hello'));

@@ -22,4 +22,14 @@ textarea.limit-reached {
 
 #counter {
     text-align: right;
+    margin-top: -25px;
+    margin-right: 5px;
+}
+#text {
+    display: none;
+}
+#text.limit-reached {
+    display: block;
+    color: #ff0000;
+    font-size: 11px;   
 }

@@ -2,8 +2,9 @@
 
 const textarea = document.getElementById("message");
 const counter = document.getElementById("counter");
+const text = document.getElementById("text");
 
-const maxLength = 100;
+const maxTextLength = 100;
 
 textarea.addEventListener("input", function () {
     // grabs the current text inside the box.
@@ -13,12 +14,14 @@ textarea.addEventListener("input", function () {
     const characterCount = textarea.value.length;
 
     //show the progress, such as 10 / 60.
-    counter.textContent = characterCount + " / " + maxLength;
+    counter.textContent = characterCount + " / " + maxTextLength;
     
     //Checking the Character Limit
-    if (characterCount >= maxLength) {
+    if (characterCount >= maxTextLength) {
         textarea.classList.add("limit-reached");
+        text.classList.add("limit-reached");
     } else {
         textarea.classList.remove("limit-reached");
+        text.classList.remove("limit-reached");
     }
 });
